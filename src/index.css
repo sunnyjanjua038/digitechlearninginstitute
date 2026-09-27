@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Theme tokens. Tailwind's colour names point at these, so switching the
+   `dark` class on <html> re-themes the entire site.
+
+   The "band" tokens are the full-bleed dark sections (hero, CTAs, footer).
+   In light mode they are deep teal against paper. In dark mode the page goes
+   near-black and the bands become *lighter* than the page, so they still read
+   as distinct bands instead of disappearing.
+--------------------------------------------------------------------------- */
+:root {
+  --paper: 245 246 241;
+  --surface: 255 255 255;
+  --surface-2: 249 250 246;
+  --mist: 233 237 230;
+  --line: 217 224 216;
+
+  --text-strong: 13 33 30;
+  --text-body: 58 79 74;
+  --text-muted: 90 109 104;
+  --text-on-band: 198 210 205;
+
+  --band-950: 4 33 31;
+  --band-900: 10 47 44;
+  --band-800: 16 64 59;
+  --band-700: 24 84 73;
+  --band-600: 31 107 92;
+
+  --accent-on-paper: 158 100 16;
+  --mint-on-paper: 18 127 104;
+
+  --shadow-tint: 15 31 28;
+}
+
+.dark {
+  --paper: 9 15 14;
+  --surface: 17 26 24;
+  --surface-2: 21 31 29;
+  --mist: 23 34 32;
+  --line: 38 52 48;
+
+  --text-strong: 233 240 237;
+  --text-body: 190 204 199;
+  --text-muted: 145 163 157;
+  --text-on-band: 198 210 205;
+
+  --band-950: 5 10 9;
+  --band-900: 16 31 29;
+  --band-800: 22 42 39;
+  --band-700: 30 58 52;
+  --band-600: 38 76 67;
+
+  --accent-on-paper: 245 183 98;
+  --mint-on-paper: 82 214 183;
+
+  --shadow-tint: 0 0 0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-body text-ink-700 antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink-900;
+    font-variation-settings: 'opsz' 48;
+    letter-spacing: -0.022em;
+  }
+  h1 { letter-spacing: -0.035em; }
+  ::selection {
+    @apply bg-brand-blue/35 text-ink-900;
+  }
+  :focus-visible {
+    outline: 2px solid #EFA034;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-y {
+    @apply py-16 sm:py-24;
+  }
+
+  /* Section label: a short sentence-case line with a rule, like a margin note */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-body text-[13px] font-medium text-brand-blueDark;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-px w-7 bg-brand-blue;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-[15px] font-semibold transition-all duration-200 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-55;
+  }
+  .btn-primary {
+    @apply btn bg-brand-blue text-[#1A1206] hover:bg-[#F7B45A] hover:shadow-lift;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-surface text-ink-900 hover:border-brand-blueDark hover:text-brand-blueDark;
+  }
+  .btn-secondary-dark {
+    @apply btn border border-white/25 bg-white/[0.07] text-white hover:border-brand-blue hover:bg-white/[0.14];
+  }
+  .btn-whatsapp {
+    @apply btn bg-[#1F8F4E] text-white hover:bg-[#177A41];
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-[15px] text-ink-900 outline-none transition-colors placeholder:text-ink-500/60 focus:border-brand-blueDark;
+  }
+  .field-label {
+    @apply mb-2 block text-[13px] font-medium text-ink-700;
+  }
+
+  .chip {
+    @apply rounded-full bg-mist px-3 py-1 text-[12.5px] text-ink-700;
+  }
+
+  .rule {
+    @apply h-px w-full bg-line;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Prototype screens keep their own light UI in both themes — a phone
+     screen shows the app's theme, not the website's. */
+  .proto-screen {
+    color-scheme: light;
+    background: #ffffff;
+    color: #0D211E;
+  }
+}
+
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* A faint plotted grid over the dark bands, so they read as a surface with
+   depth rather than a flat block of colour. */
+.bg-grid-glow {
+  position: relative;
+}
+.bg-grid-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 72%);
+}
+.bg-grid-glow > * {
+  position: relative;
+}
+
+@media (max-width: 640px) {
+  .btn { min-height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
