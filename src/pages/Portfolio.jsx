@@ -1,14 +1,27 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import * as Icons from 'lucide-react'
-import { ArrowUpRight, MousePointerClick } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, MousePointerClick } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
 import CTASection from '../components/CTASection.jsx'
 import Reveal from '../components/Reveal.jsx'
+import Seo from '../components/Seo.jsx'
+import { KindBadge } from '../components/PortfolioCard.jsx'
 import { projects } from '../data/portfolio.js'
 import { prototypes } from '../components/prototypes/index.js'
 
 function Thumb({ project }) {
+  if (project.screenshot) {
+    return (
+      <img
+        src={project.screenshot}
+        alt={`Screenshot of ${project.clientName || project.title}`}
+        loading="lazy"
+        width="800"
+        height="352"
+        className="h-44 w-full object-cover object-top"
+      />
+    )
+  }
   const Proto = prototypes[project.prototype]
   if (!Proto) return null
 
@@ -24,25 +37,26 @@ function Thumb({ project }) {
 }
 
 export default function Portfolio() {
-  useEffect(() => {
-    document.title = 'Work | DigiTech Learning Institute'
-  }, [])
-
   return (
     <>
+      <Seo
+        title="Our work: websites, stores & software | DigiTech, Kamalia"
+        description="Working demos of the business websites, Shopify stores, dashboards and booking systems we build for Pakistani businesses. Open one and try it."
+        path="/portfolio"
+      />
       <section className="relative overflow-hidden bg-navy-900 bg-grid-glow">
         <div className="container-px mx-auto max-w-content section-y">
           <h1 className="max-w-[18ch] animate-riseIn font-display text-[2.4rem] font-extrabold leading-[1.02] text-white sm:text-[3.2rem]">
-            Every project here has a prototype you can use
+            See what we build, and try it yourself
           </h1>
           <p className="mt-6 max-w-[60ch] animate-riseIn text-[17px] leading-relaxed text-ink-300 [animation-delay:120ms] sm:text-lg">
-            Screenshots prove nothing. Open any project below and you get a working version
-            running in your browser — add things to a cart, sell stock, book a slot. That is
-            what we build, and this is roughly how it behaves.
+            The projects below are working demos that show what we build: open one and add
+            things to a cart, sell stock or book a slot, right in your browser. Real client
+            work is added here as it goes live, marked &ldquo;Client project&rdquo;.
           </p>
           <p className="mt-7 inline-flex animate-riseIn items-center gap-2 rounded-md border border-white/15 bg-white/[0.05] px-4 py-2 text-[14px] text-ink-300 [animation-delay:200ms]">
             <MousePointerClick size={15} className="text-brand-cyan" />
-            These are demonstration builds, not client work
+            Cards marked &ldquo;Demo prototype&rdquo; are our own demos, not client work
           </p>
         </div>
       </section>
@@ -51,7 +65,7 @@ export default function Portfolio() {
         <Reveal>
           <SectionHeading
             eyebrow="What we build"
-            title="Six things a business might need"
+            title="What a business might need"
             description="Shops, stores, clinics, wholesalers — if it runs in a browser we can build it. Pick the closest one to what you need."
           />
         </Reveal>
@@ -61,17 +75,11 @@ export default function Portfolio() {
             const Icon = Icons[p.icon] || Icons.Layers
             return (
               <Reveal key={p.slug} delay={(i % 2) * 90}>
-                <Link
-                  to={`/portfolio/${p.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-brand-mint hover:shadow-lift"
-                >
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-brand-mint hover:shadow-lift">
                   <div className="relative border-b border-line">
                     <Thumb project={p} />
                     <span className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
-                    <span className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 rounded-md bg-ink-900 px-3 py-1 text-[12px] font-semibold text-white">
-                      <MousePointerClick size={12} />
-                      Live prototype
-                    </span>
+                    <KindBadge kind={p.kind} className="absolute bottom-3 left-4" />
                   </div>
 
                   <div className="flex flex-1 flex-col p-6">
@@ -84,13 +92,31 @@ export default function Portfolio() {
                         className="text-ink-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-mintDark"
                       />
                     </div>
-                    <h3 className="mt-4 font-display text-[1.25rem] font-bold">{p.title}</h3>
+                    {p.clientName && <p className="mt-4 text-[13px] font-medium text-ink-500">{p.clientName}</p>}
+                    <h3 className={`${p.clientName ? 'mt-1' : 'mt-4'} font-display text-[1.25rem] font-bold`}>
+                      {/* The link covers the whole card */}
+                      <Link to={`/portfolio/${p.slug}`} className="after:absolute after:inset-0 after:content-['']">
+                        {p.title}
+                      </Link>
+                    </h3>
                     <p className="mt-1.5 text-[15px] text-ink-500">{p.tagline}</p>
-                    <p className="mt-auto pt-5 font-display text-[14px] font-semibold text-brand-mintDark">
-                      Open the prototype
-                    </p>
+                    <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
+                      <span className="font-display text-[14px] font-semibold text-brand-mintDark">
+                        {p.kind === 'client' ? 'See the project' : 'Open the demo'}
+                      </span>
+                      {p.liveUrl && (
+                        <a
+                          href={p.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="relative z-10 inline-flex items-center gap-1 font-display text-[14px] font-semibold text-brand-blueDark"
+                        >
+                          Visit live site <ExternalLink size={14} />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </Link>
+                </article>
               </Reveal>
             )
           })}

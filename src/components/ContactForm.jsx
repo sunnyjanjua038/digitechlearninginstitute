@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Send, CheckCircle2, Loader2, MessageCircle } from 'lucide-react'
 import { courses } from '../data/courses.js'
 import { services } from '../data/services.js'
-import { site } from '../data/site.js'
 import {
   waLink, buildEnquiryMessage, sendEnquiry,
   WHATSAPP_API_ENABLED, handOffToWhatsApp,
@@ -61,7 +60,7 @@ export default function ContactForm({ defaultService = '' }) {
     // Doing it after an await gets blocked, which would leave the visitor
     // looking at a success screen while nothing had been sent.
     if (!WHATSAPP_API_ENABLED) {
-      handOffToWhatsApp(text)
+      handOffToWhatsApp(text, 'contact-form')
       setStatus('handoff')
       return
     }
@@ -117,6 +116,7 @@ export default function ContactForm({ defaultService = '' }) {
         </p>
         <a
           href={waLink(buildEnquiryMessage(formData))}
+          data-wa-source="contact-form-fallback"
           target="_blank"
           rel="noopener noreferrer"
           className="btn-whatsapp mt-7"

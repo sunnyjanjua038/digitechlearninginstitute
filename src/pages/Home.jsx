@@ -1,18 +1,30 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Hero from '../components/Hero.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import CourseCard from '../components/CourseCard.jsx'
 import ServiceCard from '../components/ServiceCard.jsx'
-import WhyChoose from '../components/WhyChoose.jsx'
-import VisionTimeline from '../components/VisionTimeline.jsx'
+import PricingSection from '../components/PricingSection.jsx'
+import ProcessSteps from '../components/ProcessSteps.jsx'
+import PortfolioCard from '../components/PortfolioCard.jsx'
+import Testimonials from '../components/Testimonials.jsx'
+import FaqAccordion from '../components/FaqAccordion.jsx'
 import CTASection from '../components/CTASection.jsx'
 import Reveal from '../components/Reveal.jsx'
+import Seo, { JsonLd } from '../components/Seo.jsx'
 import { courses } from '../data/courses.js'
 import { services } from '../data/services.js'
+import { projects } from '../data/portfolio.js'
+import { site, socialLinks } from '../data/site.js'
+import { BUSINESS_MESSAGE } from '../lib/whatsapp.js'
 
 const audience = [
+  {
+    title: 'Businesses that need something built',
+    text: 'A shop website, a Shopify store, a booking page, a dashboard, stock software. If it runs in a browser, we build it and hand it over.',
+    to: '/#pricing',
+    cta: 'See packages & prices',
+  },
   {
     title: 'Students and complete beginners',
     text: 'You have never written a line of code. Start with the fundamentals and finish with a portfolio you can show.',
@@ -25,22 +37,146 @@ const audience = [
     to: '/courses/frontend-web-development',
     cta: 'See the frontend track',
   },
+]
+
+const steps = [
+  { title: 'WhatsApp us', text: 'Tell us what your business does and what you need. A voice note is fine.' },
+  { title: 'Get a fixed quote', text: 'We reply with a clear price and delivery date. You agree to it before any work starts.' },
+  { title: 'We build, you review', text: 'You see the site or software as it is being built and tell us what to change.' },
+  { title: 'Go live + support', text: 'We put it online, connect your domain and WhatsApp, and support you free for one month.' },
+]
+
+// TODO(owner): check these answers match how you actually work
+const faqs = [
   {
-    title: 'Businesses that need something built',
-    text: 'A shop website, a Shopify store, a booking page, a dashboard, stock software. If it runs in a browser, we build it and hand it over.',
-    to: '/portfolio',
-    cta: 'Try the prototypes',
+    q: 'How much does a website cost?',
+    a: 'A Starter Website is Rs 25,000 and a Shopify store is Rs 45,000. Custom software starts from Rs 80,000. We confirm the exact price on WhatsApp before we start, and that price does not change unless you ask for more work.',
+  },
+  {
+    q: 'How long does it take?',
+    a: 'A starter website usually takes 5 to 7 days once we have your details. A Shopify store takes 1 to 2 weeks, and custom software 3 to 6 weeks depending on what it needs to do.',
+  },
+  {
+    q: 'What do I need to give you?',
+    a: 'Your business name, logo if you have one, phone number, address and a few photos. If you do not have text for the website, we help you write it.',
+  },
+  {
+    q: 'What happens after the free month of support?',
+    a: 'Your website keeps running. If you want us to keep updating it, monthly maintenance starts from Rs 3,000, or you can pay for individual changes when you need them.',
+  },
+  {
+    q: 'Do you only work with businesses in Kamalia?',
+    a: 'No. We are based in Kamalia, but we work with businesses anywhere in Punjab and across Pakistan over WhatsApp and phone.',
   },
 ]
 
-export default function Home() {
-  useEffect(() => {
-    document.title = 'DigiTech Learning Institute | Learn to build software'
-  }, [])
+const featuredProjects = ['business-website', 'shopify-store', 'admin-dashboard']
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter(Boolean)
 
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  description:
+    'Websites, Shopify stores and business software for shops, clinics, schools and brands in Pakistan. Coding courses online.',
+  url: `${site.url}/`,
+  image: `${site.url}/og-image.png`,
+  telephone: site.phoneHref,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    addressCountry: site.address.country,
+  },
+  areaServed: ['Punjab', 'Pakistan'],
+  ...(socialLinks.length ? { sameAs: socialLinks.map((s) => s.url) } : {}),
+}
+
+export default function Home() {
   return (
     <>
+      <Seo
+        title="Business Websites & Shopify Stores in Pakistan | DigiTech, Kamalia"
+        description="Websites, Shopify stores and business software for shops, clinics, schools and brands across Punjab. Fixed price up front, ready in 7 days. Coding courses too."
+        path="/"
+      />
+      <JsonLd data={businessSchema} />
+
       <Hero />
+
+      {/* Services */}
+      <section className="container-px mx-auto max-w-content section-y">
+        <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            eyebrow="What we build"
+            title="Everything your business needs to get online"
+            description="Business websites, Shopify stores, online shops, dashboards and custom software, built, tested and handed over. For a shop, a clinic, a school, a wholesaler, anyone."
+          />
+          <Link to="/services" className="btn-secondary shrink-0 self-start !text-sm sm:self-auto">
+            All services
+          </Link>
+        </Reveal>
+
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {services.slice(0, 8).map((s, i) => (
+            <Reveal key={s.slug} delay={(i % 4) * 80}>
+              <ServiceCard service={s} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <PricingSection />
+
+      {/* How it works */}
+      <section className="bg-navy-900 section-y">
+        <div className="container-px mx-auto max-w-content">
+          <Reveal>
+            <SectionHeading dark eyebrow="How it works" title="From a WhatsApp message to a live website" />
+          </Reveal>
+          <div className="mt-12">
+            <ProcessSteps steps={steps} />
+          </div>
+        </div>
+      </section>
+
+      {/* Work */}
+      <section className="container-px mx-auto max-w-content section-y">
+        <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            eyebrow="Our work"
+            title="See what we build, then try it"
+            description="Each one is a working demo you can click through in your browser. Real client work is added as it goes live."
+          />
+          <Link to="/portfolio" className="btn-secondary shrink-0 self-start !text-sm sm:self-auto">
+            All work
+          </Link>
+        </Reveal>
+
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {featuredProjects.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 90}>
+              <PortfolioCard item={p} to={`/portfolio/${p.slug}`} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <Testimonials />
+
+      {/* FAQ */}
+      <section className="border-y border-line bg-mist section-y">
+        <div className="container-px mx-auto max-w-3xl">
+          <Reveal>
+            <SectionHeading eyebrow="Before you ask" title="Questions business owners ask us" />
+          </Reveal>
+          <div className="mt-10">
+            <FaqAccordion items={faqs} />
+          </div>
+        </div>
+      </section>
 
       {/* Who it's for */}
       <section className="container-px mx-auto max-w-content section-y">
@@ -69,14 +205,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Courses */}
-      <section className="border-y border-line bg-mist section-y">
+      {/* Courses, secondary */}
+      <section className="border-t border-line bg-mist section-y">
         <div className="container-px mx-auto max-w-content">
           <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
               eyebrow="Courses"
-              title="Nine courses, from your first tag to a deployed application"
-              description="Open any course to see the full syllabus, the projects you build, and the skills you leave with."
+              title="Want to learn instead? We teach it too."
+              description="Practical coding courses taught online, from your first HTML tag to a deployed application."
             />
             <Link to="/courses" className="btn-secondary shrink-0 self-start !text-sm sm:self-auto">
               All courses
@@ -84,8 +220,8 @@ export default function Home() {
           </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {courses.slice(0, 6).map((c, i) => (
-              <Reveal key={c.slug} delay={(i % 3) * 90}>
+            {courses.slice(0, 3).map((c, i) => (
+              <Reveal key={c.slug} delay={i * 90}>
                 <CourseCard course={c} />
               </Reveal>
             ))}
@@ -93,70 +229,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services */}
-      <section className="bg-navy-900 section-y">
-        <div className="container-px mx-auto max-w-content">
-          <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading
-              dark
-              eyebrow="For businesses"
-              title="We also build the software, not only teach it"
-              description="Business websites, Shopify stores, online shops, dashboards and custom software — built, tested and handed over. For a shop, a clinic, a wholesaler, anyone."
-            />
-            <Link to="/services" className="btn-secondary-dark shrink-0 self-start !text-sm sm:self-auto">
-              All services
-            </Link>
-          </Reveal>
-
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {services.slice(0, 4).map((s, i) => (
-              <Reveal key={s.slug} delay={(i % 4) * 80}>
-                <ServiceCard service={s} dark />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why */}
-      <section className="bg-navy-950 section-y">
-        <div className="container-px mx-auto max-w-content">
-          <Reveal>
-            <SectionHeading
-              dark
-              eyebrow="How we teach"
-              title="What makes this different from watching tutorials"
-            />
-          </Reveal>
-          <div className="mt-12">
-            <WhyChoose />
-          </div>
-        </div>
-      </section>
-
-      {/* Vision */}
-      <section className="section-y">
-        <div className="container-px mx-auto max-w-3xl">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Where this is going"
-              title="From an online institute to a room in Kamalia"
-              description="DigiTech is online today. The plan is a physical campus, built out of the work we do now."
-            />
-          </Reveal>
-          <div className="mt-12">
-            <VisionTimeline />
-          </div>
-        </div>
-      </section>
-
       <CTASection
         eyebrow="Ready when you are"
-        title="Pick a course, or tell us what you need built"
-        description="Message us on WhatsApp for the schedule and fee, or send an enquiry through the form."
-        primaryLabel="Browse the courses"
-        primaryTo="/courses"
-        whatsappMessage="Hello DigiTech, I saw your website and I have a question."
+        title="Tell us about your business and get a price today"
+        description="Send a WhatsApp message with what your business does. We reply with a fixed price and a delivery date, usually the same day."
+        whatsappFirst
+        whatsappMessage={BUSINESS_MESSAGE}
+        whatsappSource="cta-home"
+        primaryLabel="Use the enquiry form"
+        primaryTo="/contact"
       />
     </>
   )

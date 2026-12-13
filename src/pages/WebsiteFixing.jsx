@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, MessageCircle, LayoutPanelTop, Smartphone, Bug, AlertTriangle,
@@ -11,6 +10,10 @@ import FaqAccordion from '../components/FaqAccordion.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 import { site } from '../data/site.js'
 import ServiceBar from '../components/ServiceBar.jsx'
+import Seo from '../components/Seo.jsx'
+import { waProps, serviceEnquiry } from '../lib/whatsapp.js'
+
+const SERVICE = 'fixing my website'
 
 const CONTACT_PHONE_DISPLAY = site.phoneDisplay
 const CONTACT_PHONE_WA = site.whatsapp
@@ -67,13 +70,14 @@ const faqs = [
 ]
 
 export default function WebsiteFixing() {
-  useEffect(() => {
-    document.title = 'Website Fixing & Bug Resolution | DigiTech Learning Institute'
-  }, [])
-
   return (
     <>
       <ServiceBar title="Website Fixing" />
+      <Seo
+        title="Website Fixing & Repair in Pakistan, from Rs 5,000 | DigiTech"
+        description="Broken layouts, slow pages, bugs and mobile problems fixed on the website you already have. Website fixing from Rs 5,000."
+        path="/services/website-fixing"
+      />
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy-900 bg-grid-glow">
         <div className="container-px mx-auto grid max-w-content grid-cols-1 items-center gap-16 py-20 sm:py-28 lg:grid-cols-2 lg:py-32">
@@ -90,17 +94,12 @@ export default function WebsiteFixing() {
               clear audit and a professional fix.
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <Link to="/contact" state={{ service: 'Website Fixing' }} className="btn-primary">
+              <a {...waProps(serviceEnquiry(SERVICE), 'service-website-fixing')} className="btn-whatsapp">
+                <MessageCircle size={18} /> Get a price on WhatsApp
+              </a>
+              <Link to="/contact" state={{ service: 'Website Fixing' }} className="btn-secondary-dark">
                 Fix My Website <ArrowRight size={18} />
               </Link>
-              <a
-                href={`https://wa.me/${CONTACT_PHONE_WA}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary-dark"
-              >
-                <MessageCircle size={18} /> Chat on WhatsApp
-              </a>
             </div>
           </div>
 
@@ -210,17 +209,12 @@ export default function WebsiteFixing() {
             Tell us what's broken and we'll get back to you with next steps.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link to="/contact" state={{ service: 'Website Fixing' }} className="btn-primary">
+            <a {...waProps(serviceEnquiry(SERVICE), 'service-website-fixing')} className="btn-whatsapp">
+              <MessageCircle size={18} /> Get a price on WhatsApp
+            </a>
+            <Link to="/contact" state={{ service: 'Website Fixing' }} className="btn-secondary-dark">
               Fix My Website <ArrowRight size={18} />
             </Link>
-            <a
-              href={`https://wa.me/${CONTACT_PHONE_WA}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary-dark"
-            >
-              <MessageCircle size={18} /> Chat on WhatsApp
-            </a>
           </div>
 
           <div className="mx-auto mt-10 flex max-w-md flex-col items-center gap-2 border-t border-white/10 pt-8 text-sm text-ink-300 sm:flex-row sm:justify-center sm:gap-6">

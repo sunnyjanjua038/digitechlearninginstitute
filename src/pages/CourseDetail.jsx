@@ -6,12 +6,15 @@ import {
 } from 'lucide-react'
 import { courses, getCourse } from '../data/courses.js'
 import LevelMeter from '../components/LevelMeter.jsx'
+import Seo, { JsonLd } from '../components/Seo.jsx'
+import { site } from '../data/site.js'
 import Reveal from '../components/Reveal.jsx'
-import { waLink, courseEnquiry } from '../lib/whatsapp.js'
+import { waProps, courseEnquiry } from '../lib/whatsapp.js'
 
 function NotFoundCourse() {
   return (
     <section className="container-px mx-auto max-w-3xl py-28 text-center">
+      <Seo title="Course not found | DigiTech" description="We don't have a course at that address. See all DigiTech courses." path="/courses" noindex />
       <h1 className="font-display text-3xl font-bold">We don&rsquo;t have a course at that address</h1>
       <p className="mt-4 text-ink-500">
         It may have been renamed. The full list is below.
@@ -29,10 +32,6 @@ export default function CourseDetail() {
 
   const spineRef = useRef(null)
   const [fill, setFill] = useState(0)
-
-  useEffect(() => {
-    if (course) document.title = `${course.title} | DigiTech Learning Institute`
-  }, [course])
 
   // The syllabus spine fills as you read down it, so you can see how far
   // through the course outline you are.
@@ -59,10 +58,36 @@ export default function CourseDetail() {
 
   const next = (course.nextUp || []).map(getCourse).filter(Boolean)
   const totalTopics = course.modules.reduce((sum, m) => sum + m.topics.length, 0)
-  const waHref = waLink(courseEnquiry(course.title))
+  const wa = waProps(courseEnquiry(course.title), `course-${course.slug}`)
+  const weeks = Number.parseInt(course.duration, 10) || null // "6 weeks" -> 6
+  const courseSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: course.title,
+    description: course.description,
+    url: `${site.url}/courses/${course.slug}`,
+    educationalLevel: course.level,
+    inLanguage: 'en',
+    provider: {
+      '@type': 'Organization',
+      name: site.name,
+      url: `${site.url}/`,
+    },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'online',
+      ...(weeks ? { courseSchedule: { '@type': 'Schedule', repeatFrequency: 'Weekly', repeatCount: weeks } } : {}),
+    },
+  }
 
   return (
     <>
+      <Seo
+        title={`${course.title} Course Online (${course.level}) | DigiTech, Pakistan`}
+        description={`${course.description} ${course.duration}, taught live online with recordings.`}
+        path={`/courses/${course.slug}`}
+      />
+      <JsonLd data={courseSchema} />
       {/* Header */}
       <section className="relative overflow-hidden bg-navy-900 bg-grid-glow">
         <div className="container-px mx-auto max-w-content section-y">
@@ -84,7 +109,7 @@ export default function CourseDetail() {
               </p>
 
               <div className="mt-8 flex animate-riseIn flex-col gap-3 [animation-delay:220ms] sm:flex-row">
-                <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                <a {...wa} className="btn-primary">
                   <MessageCircle size={17} />
                   Ask about this course
                 </a>
@@ -282,7 +307,7 @@ export default function CourseDetail() {
             reply the same day.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
+            <a {...wa} className="btn-primary">
               <MessageCircle size={17} />
               Message on WhatsApp
             </a>

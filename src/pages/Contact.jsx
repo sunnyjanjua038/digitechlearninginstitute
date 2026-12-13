@@ -1,21 +1,22 @@
-import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Mail, Phone, MapPin, MessageCircle, Clock } from 'lucide-react'
 import ContactForm from '../components/ContactForm.jsx'
 import Reveal from '../components/Reveal.jsx'
+import Seo from '../components/Seo.jsx'
 import { site } from '../data/site.js'
-import { waLink } from '../lib/whatsapp.js'
+import { waProps } from '../lib/whatsapp.js'
 
 export default function Contact() {
   const location = useLocation()
   const defaultService = location.state?.service || ''
 
-  useEffect(() => {
-    document.title = 'Contact | DigiTech Learning Institute'
-  }, [])
-
   return (
     <>
+      <Seo
+        title="Contact DigiTech | WhatsApp +92 311 6496500, Kamalia"
+        description="Message DigiTech on WhatsApp for a website, Shopify store or software price, or to ask about a course. Based in Kamalia, Punjab, Pakistan."
+        path="/contact"
+      />
       <section className="relative overflow-hidden bg-navy-900 bg-grid-glow">
         <div className="container-px mx-auto max-w-content section-y">
           <h1 className="max-w-[16ch] animate-riseIn font-display text-[2.4rem] font-extrabold leading-[1.02] text-white sm:text-[3.1rem]">
@@ -27,9 +28,7 @@ export default function Contact() {
           </p>
           <div className="mt-8 animate-riseIn [animation-delay:220ms]">
             <a
-              href={waLink('Hello DigiTech, I would like to ask about')}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...waProps('Hello DigiTech, I would like to ask about', 'contact')}
               className="btn-whatsapp"
             >
               <MessageCircle size={18} />

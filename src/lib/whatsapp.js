@@ -1,4 +1,5 @@
 import { WA_NUMBER } from '../data/site.js'
+import { trackEvent } from './analytics.js'
 
 /**
  * Build a wa.me link with a pre-filled message.
@@ -7,6 +8,57 @@ import { WA_NUMBER } from '../data/site.js'
 export function waLink(message = '', number = WA_NUMBER) {
   const base = `https://wa.me/${number}`
   return message ? `${base}?text=${encodeURIComponent(message)}` : base
+}
+
+/** Default message for business visitors. */
+export const BUSINESS_MESSAGE =
+  'Hello DigiTech, I want a website/software for my business. Please share details and price.'
+
+/**
+ * Everything an <a> needs to open WhatsApp, plus the source label used for
+ * click tracking. Spread it onto the link:
+ *
+ *   <a {...waProps(message, 'pricing-starter-website')} className="btn-whatsapp">
+ *
+ * Sources in use: hero, pricing-<package>, floating, service-<slug>,
+ * course-<slug>, project-<slug>, footer, contact, cta.
+ */
+export function waProps(message = '', source = '') {
+  return {
+    href: waLink(message),
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    'data-wa-source': source || undefined,
+  }
+}
+
+/** Fire the GA4 `whatsapp_click` event. Safe to call when analytics is off. */
+export function trackWhatsAppClick(source) {
+  trackEvent('whatsapp_click', { source: source || 'unknown' })
+}
+
+/**
+ * One delegated listener that tracks EVERY click on a wa.me link anywhere on
+ * the site, so no individual button has to remember to do it. The source comes
+ * from the nearest `data-wa-source` attribute; links without one are reported
+ * as `page:<path>`.
+ */
+let trackingInstalled = false
+export function installWhatsAppTracking() {
+  if (trackingInstalled || typeof document === 'undefined') return
+  trackingInstalled = true
+
+  document.addEventListener(
+    'click',
+    (event) => {
+      const link = event.target instanceof Element ? event.target.closest('a[href^="https://wa.me/"]') : null
+      if (!link) return
+      const tagged = link.closest('[data-wa-source]')
+      const source = tagged?.getAttribute('data-wa-source') || `page:${window.location.pathname}`
+      trackWhatsAppClick(source)
+    },
+    { capture: true },
+  )
 }
 
 /**
@@ -38,14 +90,20 @@ export function courseEnquiry(title) {
 }
 
 export function serviceEnquiry(title) {
-  return `Hello DigiTech, I'd like a quote for ${title}.`
+  return `Hello DigiTech, I'd like a price for ${title}. Please share details.`
+}
+
+/** Message for a pricing package button. */
+export function packageEnquiry(name, price) {
+  return `Hello DigiTech, I'm interested in the ${name} package (${price}).`
 }
 
 /**
  * Open WhatsApp in a new tab. Returns false when the browser blocked it,
  * so the caller can show a manual link instead.
  */
-export function openWhatsApp(message, number = WA_NUMBER) {
+export function openWhatsApp(message, number = WA_NUMBER, source = 'script') {
+  trackWhatsAppClick(source)
   const url = waLink(message, number)
   const win = window.open(url, '_blank', 'noopener,noreferrer')
   return Boolean(win)
@@ -121,7 +179,10 @@ export const WHATSAPP_API_ENABLED =
  * `await` loses the user-gesture context and browsers silently block it —
  * which is exactly how the form used to claim success while sending nothing.
  */
-export function handOffToWhatsApp(text) {
+export function handOffToWhatsApp(text, source = 'form') {
+  // This opens WhatsApp from code rather than from a wa.me link, so the
+  // delegated click listener does not see it: track it here instead.
+  trackWhatsAppClick(source)
   const url = waLink(text)
   const win = window.open(url, '_blank', 'noopener,noreferrer')
   if (!win) window.location.href = url  // popup blocked: navigate instead

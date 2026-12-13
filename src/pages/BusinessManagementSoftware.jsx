@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, MessageCircle, School, Package, DollarSign, Users, UserCheck,
@@ -12,6 +11,10 @@ import FaqAccordion from '../components/FaqAccordion.jsx'
 import PortfolioCard from '../components/PortfolioCard.jsx'
 import { site } from '../data/site.js'
 import ServiceBar from '../components/ServiceBar.jsx'
+import Seo from '../components/Seo.jsx'
+import { waProps, serviceEnquiry } from '../lib/whatsapp.js'
+
+const SERVICE = 'business management software'
 
 const CONTACT_PHONE_DISPLAY = site.phoneDisplay
 const CONTACT_PHONE_WA = site.whatsapp
@@ -80,13 +83,14 @@ const faqs = [
 ]
 
 export default function BusinessManagementSoftware() {
-  useEffect(() => {
-    document.title = 'Custom Business Management Software | DigiTech Learning Institute'
-  }, [])
-
   return (
     <>
       <ServiceBar title="Business Management Software" />
+      <Seo
+        title="Business Management Software in Pakistan: Stock & Billing | DigiTech"
+        description="Custom stock, billing, bookings and management software for shops, wholesalers and clinics in Pakistan. Starting from Rs 80,000."
+        path="/services/business-management-software"
+      />
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy-900 bg-grid-glow">
         <div className="container-px mx-auto grid max-w-content grid-cols-1 items-center gap-16 py-20 sm:py-28 lg:grid-cols-2 lg:py-32">
@@ -103,17 +107,12 @@ export default function BusinessManagementSoftware() {
               management to inventory, sales, billing and more.
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <Link to="/contact" state={{ service: 'Business Management Software' }} className="btn-primary">
+              <a {...waProps(serviceEnquiry(SERVICE), 'service-business-management-software')} className="btn-whatsapp">
+                <MessageCircle size={18} /> Get a price on WhatsApp
+              </a>
+              <Link to="/contact" state={{ service: 'Business Management Software' }} className="btn-secondary-dark">
                 Discuss My Business Software <ArrowRight size={18} />
               </Link>
-              <a
-                href={`https://wa.me/${CONTACT_PHONE_WA}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary-dark"
-              >
-                <MessageCircle size={18} /> Chat on WhatsApp
-              </a>
             </div>
           </div>
 
@@ -234,17 +233,12 @@ export default function BusinessManagementSoftware() {
             Tell us how your business operates and we'll get back to you with next steps.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link to="/contact" state={{ service: 'Business Management Software' }} className="btn-primary">
+            <a {...waProps(serviceEnquiry(SERVICE), 'service-business-management-software')} className="btn-whatsapp">
+              <MessageCircle size={18} /> Get a price on WhatsApp
+            </a>
+            <Link to="/contact" state={{ service: 'Business Management Software' }} className="btn-secondary-dark">
               Discuss My Business Software <ArrowRight size={18} />
             </Link>
-            <a
-              href={`https://wa.me/${CONTACT_PHONE_WA}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary-dark"
-            >
-              <MessageCircle size={18} /> Chat on WhatsApp
-            </a>
           </div>
 
           <div className="mx-auto mt-10 flex max-w-md flex-col items-center gap-2 border-t border-white/10 pt-8 text-sm text-ink-300 sm:flex-row sm:justify-center sm:gap-6">

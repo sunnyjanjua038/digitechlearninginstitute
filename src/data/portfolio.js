@@ -1,9 +1,21 @@
 // Work we build, each with a working prototype you can click through.
 // `prototype` maps to a component in src/components/prototypes/index.js.
+//
+// kind: 'demo'   = a prototype we built to show what we make (not a client).
+//       'client' = real work for a real client, live on the internet.
+//
+// Adding a real client project (see README):
+//   kind: 'client',
+//   clientName: 'Business name',                // shown on the card
+//   liveUrl: 'https://their-site.pk',           // adds a "Visit live site" link
+//   screenshot: '/portfolio/their-site.webp',   // file in public/portfolio/
+// `prototype` is optional for client work; without it the detail page shows
+// the screenshot instead.
 
 export const projects = [
   {
     slug: 'shopify-store',
+    kind: 'demo',
     title: 'Shopify Store',
     tagline: 'Catalogue, cart and cash-on-delivery checkout',
     icon: 'ShoppingBag',
@@ -23,6 +35,7 @@ export const projects = [
   },
   {
     slug: 'ecommerce-product-page',
+    kind: 'demo',
     title: 'Custom Online Store',
     tagline: 'Product page with variants and live stock',
     icon: 'ShoppingCart',
@@ -42,6 +55,7 @@ export const projects = [
   },
   {
     slug: 'business-website',
+    kind: 'demo',
     title: 'Local Business Website',
     tagline: 'Services, coverage area and a WhatsApp enquiry',
     icon: 'Building2',
@@ -61,6 +75,7 @@ export const projects = [
   },
   {
     slug: 'admin-dashboard',
+    kind: 'demo',
     title: 'Admin Dashboard',
     tagline: 'Sales, orders and stock at a glance',
     icon: 'LayoutDashboard',
@@ -80,6 +95,7 @@ export const projects = [
   },
   {
     slug: 'management-software',
+    kind: 'demo',
     title: 'Business Management Software',
     tagline: 'Stock control and billing in one screen',
     icon: 'Boxes',
@@ -99,6 +115,7 @@ export const projects = [
   },
   {
     slug: 'flutter-apps',
+    kind: 'demo',
     title: 'Flutter Mobile Apps',
     tagline: 'Three demo apps from one Dart codebase',
     icon: 'Smartphone',
@@ -118,6 +135,7 @@ export const projects = [
   },
   {
     slug: 'booking-system',
+    kind: 'demo',
     title: 'Appointment Booking',
     tagline: 'For clinics, salons and anyone with a calendar',
     icon: 'CalendarCheck',

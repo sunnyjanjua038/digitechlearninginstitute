@@ -1,16 +1,20 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X, Sparkles } from 'lucide-react'
+import { Menu, X, Sparkles, MessageCircle } from 'lucide-react'
 import Logo from './Logo.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 import { useEnroll } from './EnrollProvider.jsx'
+import { waProps, BUSINESS_MESSAGE } from '../lib/whatsapp.js'
 
+// `hash` links (Prices) scroll to a section on the homepage, so they are never
+// shown as the active page.
 const links = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/courses', label: 'Courses' },
   { to: '/services', label: 'Services' },
+  { to: '/#pricing', label: 'Prices', hash: true },
   { to: '/portfolio', label: 'Work' },
+  { to: '/courses', label: 'Courses' },
+  { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -67,13 +71,16 @@ export default function Navbar() {
               <NavLink
                 to={l.to}
                 end={l.to === '/'}
+                aria-current={l.hash ? false : 'page'}
                 className={({ isActive }) =>
-                  `relative block rounded-md px-4 py-2 text-[15px] font-medium transition-colors duration-200 ${
-                    isActive ? 'text-white' : 'text-ink-300 hover:text-white'
+                  `relative block rounded-md px-3 py-2 text-[15px] font-medium transition-colors duration-200 xl:px-4 ${
+                    isActive && !l.hash ? 'text-white' : 'text-ink-300 hover:text-white'
                   }`
                 }
               >
-                {({ isActive }) => (
+                {({ isActive: active }) => {
+                  const isActive = active && !l.hash
+                  return (
                   <>
                     {l.label}
                     <span
@@ -83,7 +90,8 @@ export default function Navbar() {
                       aria-hidden="true"
                     />
                   </>
-                )}
+                  )
+                }}
               </NavLink>
             </li>
           ))}
@@ -91,10 +99,10 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <ThemeToggle />
-          <button type="button" onClick={() => openEnroll()} className="btn-primary !px-5 !py-2.5 !text-sm">
-            <Sparkles size={15} />
-            Enrol today
-          </button>
+          <a {...waProps(BUSINESS_MESSAGE, 'navbar')} className="btn-whatsapp !px-5 !py-2.5 !text-sm">
+            <MessageCircle size={15} />
+            Get a price
+          </a>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -137,24 +145,32 @@ export default function Navbar() {
               <NavLink
                 to={l.to}
                 end={l.to === '/'}
+                aria-current={l.hash ? false : 'page'}
                 className={({ isActive }) =>
                   `flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] font-medium transition-colors ${
-                    isActive ? 'bg-white/[0.07] text-brand-cyan' : 'text-ink-300'
+                    isActive && !l.hash ? 'bg-white/[0.07] text-brand-cyan' : 'text-ink-300'
                   }`
                 }
+                onClick={() => setOpen(false)}
               >
                 {l.label}
               </NavLink>
             </li>
           ))}
           <li className="mt-3">
+            <a {...waProps(BUSINESS_MESSAGE, 'navbar')} className="btn-whatsapp w-full">
+              <MessageCircle size={17} />
+              Get a price on WhatsApp
+            </a>
+          </li>
+          <li className="mt-2">
             <button
               type="button"
               onClick={() => { setOpen(false); openEnroll() }}
-              className="btn-primary w-full"
+              className="btn-secondary-dark w-full"
             >
               <Sparkles size={17} />
-              Enrol today
+              Enrol in a course
             </button>
           </li>
         </ul>

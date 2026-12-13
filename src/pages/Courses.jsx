@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import CourseCard from '../components/CourseCard.jsx'
 import CTASection from '../components/CTASection.jsx'
 import Reveal from '../components/Reveal.jsx'
+import Seo from '../components/Seo.jsx'
 import { courses } from '../data/courses.js'
 
 const filters = [
@@ -14,15 +15,16 @@ const filters = [
 export default function Courses() {
   const [active, setActive] = useState('all')
 
-  useEffect(() => {
-    document.title = 'Courses | DigiTech Learning Institute'
-  }, [])
-
   const filter = filters.find((f) => f.id === active) || filters[0]
   const visible = useMemo(() => courses.filter(filter.test), [filter])
 
   return (
     <>
+      <Seo
+        title="Online Coding Courses in Pakistan: HTML, React, Flutter | DigiTech"
+        description="Practical coding courses taught live online from Kamalia: HTML & CSS, JavaScript, React, full stack, Flutter, C#/.NET, SQL and Git. Every course ends with projects you built."
+        path="/courses"
+      />
       <section className="relative overflow-hidden bg-navy-900 bg-grid-glow">
         <div className="container-px mx-auto max-w-content section-y">
           <h1 className="max-w-[17ch] animate-riseIn font-display text-[2.4rem] font-extrabold leading-[1.02] text-white sm:text-[3.2rem]">
@@ -121,6 +123,7 @@ export default function Courses() {
         primaryLabel="Send an enquiry"
         primaryTo="/contact"
         whatsappMessage="Hello DigiTech, I am not sure which course suits me. Can you help me choose?"
+        whatsappSource="course-index"
       />
     </>
   )

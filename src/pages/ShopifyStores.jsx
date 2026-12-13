@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ShoppingBag, CreditCard, Truck, Palette, Search, Smartphone,
@@ -10,8 +9,11 @@ import ProcessSteps from '../components/ProcessSteps.jsx'
 import FaqAccordion from '../components/FaqAccordion.jsx'
 import CTASection from '../components/CTASection.jsx'
 import Reveal from '../components/Reveal.jsx'
+import Seo from '../components/Seo.jsx'
 import { site } from '../data/site.js'
-import { waLink, serviceEnquiry } from '../lib/whatsapp.js'
+import { waProps, serviceEnquiry } from '../lib/whatsapp.js'
+
+const SERVICE = 'a Shopify store'
 
 const includes = [
   { icon: Palette, title: 'Theme built to your brand', text: 'Colours, logo, fonts and layout set up so the store looks like yours, not a demo.' },
@@ -64,15 +66,14 @@ const faqs = [
 ]
 
 export default function ShopifyStores() {
-  useEffect(() => {
-    document.title = 'Shopify Store Development | DigiTech Learning Institute'
-  }, [])
-
-  const waHref = waLink(serviceEnquiry('a Shopify store'))
-
   return (
     <>
       <ServiceBar title="Shopify Stores" />
+      <Seo
+        title="Shopify Store Development in Pakistan, from Rs 45,000 | DigiTech"
+        description="Complete Shopify stores for clothing, cosmetics and product brands: theme, products uploaded, cash on delivery, shipping set up. Ready in 1–2 weeks."
+        path="/services/shopify-stores"
+      />
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy-900 bg-grid-glow">
@@ -89,9 +90,9 @@ export default function ShopifyStores() {
                 delivery — and hand you the keys.
               </p>
               <div className="mt-8 flex animate-riseIn flex-col gap-3 [animation-delay:220ms] sm:flex-row">
-                <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                <a {...waProps(serviceEnquiry(SERVICE), 'service-shopify-stores')} className="btn-whatsapp">
                   <MessageCircle size={17} />
-                  Get a quote
+                  Get a price on WhatsApp
                 </a>
                 <Link to="/portfolio/shopify-store" className="btn-secondary-dark">
                   See a working prototype
@@ -205,9 +206,11 @@ export default function ShopifyStores() {
         eyebrow="Ready to sell online"
         title="Tell us what you sell and we will quote the store"
         description="Send your product range and roughly how many items you have. We will come back with a price and a timeline."
-        primaryLabel="Send the details"
+        whatsappFirst
+        whatsappMessage={serviceEnquiry(SERVICE)}
+        whatsappSource="service-shopify-stores"
+        primaryLabel="Use the enquiry form"
         primaryTo="/contact"
-        whatsappMessage={serviceEnquiry('a Shopify store')}
       />
     </>
   )

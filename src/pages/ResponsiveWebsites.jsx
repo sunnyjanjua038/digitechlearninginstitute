@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, MessageCircle, Smartphone, Tablet, Laptop, Monitor, Menu, Image,
@@ -6,8 +5,11 @@ import {
 } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
 import TerminalWindow from '../components/TerminalWindow.jsx'
-import { site } from '../data/site.js'
 import ServiceBar from '../components/ServiceBar.jsx'
+import Seo from '../components/Seo.jsx'
+import { waProps, serviceEnquiry } from '../lib/whatsapp.js'
+
+const SERVICE = 'a mobile-friendly website'
 
 const devices = [
   { icon: Smartphone, label: 'Mobile' },
@@ -46,13 +48,14 @@ const beforeAfter = [
 ]
 
 export default function ResponsiveWebsites() {
-  useEffect(() => {
-    document.title = 'Responsive Website Development | DigiTech Learning Institute'
-  }, [])
-
   return (
     <>
       <ServiceBar title="Responsive Websites" />
+      <Seo
+        title="Mobile-Friendly Website Development in Pakistan | DigiTech"
+        description="Websites built to work properly on the Android phones your customers actually use. Fast, readable and easy to tap, from Kamalia, Punjab."
+        path="/services/responsive-websites"
+      />
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy-900 bg-grid-glow">
         <div className="container-px mx-auto grid max-w-content grid-cols-1 items-center gap-16 py-20 sm:py-28 lg:grid-cols-2 lg:py-32">
@@ -69,17 +72,12 @@ export default function ResponsiveWebsites() {
               site that actually works for them.
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <Link to="/contact" state={{ service: 'Responsive Website' }} className="btn-primary">
+              <a {...waProps(serviceEnquiry(SERVICE), 'service-responsive-websites')} className="btn-whatsapp">
+                <MessageCircle size={18} /> Get a price on WhatsApp
+              </a>
+              <Link to="/contact" state={{ service: 'Responsive Website' }} className="btn-secondary-dark">
                 Make My Website Responsive <ArrowRight size={18} />
               </Link>
-              <a
-                href={`https://wa.me/${site.whatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary-dark"
-              >
-                <MessageCircle size={18} /> Chat on WhatsApp
-              </a>
             </div>
           </div>
 
@@ -214,17 +212,12 @@ export default function ResponsiveWebsites() {
             Tell us about your current website and we'll get back to you with next steps.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link to="/contact" state={{ service: 'Responsive Website' }} className="btn-primary">
+            <a {...waProps(serviceEnquiry(SERVICE), 'service-responsive-websites')} className="btn-whatsapp">
+              <MessageCircle size={18} /> Get a price on WhatsApp
+            </a>
+            <Link to="/contact" state={{ service: 'Responsive Website' }} className="btn-secondary-dark">
               Make My Website Responsive <ArrowRight size={18} />
             </Link>
-            <a
-              href={`https://wa.me/${site.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary-dark"
-            >
-              <MessageCircle size={18} /> Chat on WhatsApp
-            </a>
           </div>
         </div>
       </section>

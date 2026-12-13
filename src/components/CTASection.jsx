@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { MessageCircle } from 'lucide-react'
-import { waLink } from '../lib/whatsapp.js'
+import { waProps } from '../lib/whatsapp.js'
 
 export default function CTASection({
   eyebrow,
@@ -11,6 +11,9 @@ export default function CTASection({
   secondaryLabel,
   secondaryTo,
   whatsappMessage = 'Hello DigiTech, I would like to talk about working with you.',
+  whatsappSource = 'cta',
+  whatsappFirst = false,
+  whatsappLabel = 'Get a price on WhatsApp',
 }) {
   return (
     <section className="relative overflow-hidden bg-navy-900 bg-grid-glow">
@@ -23,20 +26,21 @@ export default function CTASection({
           <p className="mx-auto mt-5 max-w-[54ch] text-[17px] leading-relaxed text-ink-300">{description}</p>
         )}
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link to={primaryTo} className="btn-primary">
+          {whatsappFirst && (
+            <a {...waProps(whatsappMessage, whatsappSource)} className="btn-whatsapp">
+              <MessageCircle size={17} />
+              {whatsappLabel}
+            </a>
+          )}
+          <Link to={primaryTo} className={whatsappFirst ? 'btn-secondary-dark' : 'btn-primary'}>
             {primaryLabel}
           </Link>
-          {secondaryLabel ? (
+          {whatsappFirst ? null : secondaryLabel ? (
             <Link to={secondaryTo} className="btn-secondary-dark">
               {secondaryLabel}
             </Link>
           ) : (
-            <a
-              href={waLink(whatsappMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary-dark"
-            >
+            <a {...waProps(whatsappMessage, whatsappSource)} className="btn-secondary-dark">
               <MessageCircle size={17} />
               WhatsApp instead
             </a>

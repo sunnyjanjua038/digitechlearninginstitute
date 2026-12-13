@@ -1,24 +1,32 @@
 import { Link } from 'react-router-dom'
+import { MessageCircle } from 'lucide-react'
 import TerminalWindow from './TerminalWindow.jsx'
 import useTypewriter from '../hooks/useTypewriter.js'
+import { waProps } from '../lib/whatsapp.js'
 
-const SNIPPET = `// admissions.js — DigiTech Learning Institute
+const HERO_MESSAGE = 'Hello DigiTech, I want a website for my business. Please share the price.'
 
-const student = {
-  from: "anywhere in Pakistan",
-  device: "a laptop, or a decent phone",
-  experience: 0,
+const SNIPPET = `// order.js — DigiTech
+
+const order = {
+  client: "your business",
+  build: "website / Shopify store / software",
+  delivery: "7 days",
+  price: "fixed, agreed up front",
+  support: "1 month free",
 };
 
-async function enrol(student) {
-  await learn(["HTML", "CSS", "JavaScript", "React"]);
-  await build(3); // real projects, not tutorials
-  return "ready to take paid work";
+async function goLive(order) {
+  await build(order);   // we handle everything
+  await launch(order);  // domain, hosting, Google
+  return "your business, online";
 }`
 
-const stack = [
-  'HTML5', 'CSS3', 'JavaScript', 'React', 'Next.js', 'Tailwind',
-  'Node.js', 'C#', '.NET', 'SQL', 'Git', 'GitHub', 'REST APIs', 'Bootstrap',
+// What we build, moving past like a ticker
+const offer = [
+  'Business websites', 'Shopify stores', 'Online shops', 'Booking pages',
+  'Admin dashboards', 'Stock & billing software', 'WhatsApp ordering',
+  'Google Maps listing', 'Website fixing', 'Domain & hosting',
 ]
 
 // Small syntax highlighter so the typed code reads like an editor.
@@ -44,33 +52,34 @@ export default function Hero() {
       <div className="container-px mx-auto grid max-w-content grid-cols-1 items-center gap-14 section-y lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-28">
         <div>
           <p className="eyebrow mb-6 animate-riseIn !text-brand-cyan">
-            Coding classes and software builds, from Kamalia
+            Websites &amp; software for Pakistani businesses
           </p>
 
           <h1 className="font-display text-[2.6rem] font-extrabold leading-[0.98] text-white sm:text-[3.5rem] lg:text-[4rem]">
-            <span className="block animate-riseIn [animation-delay:90ms]">Learn to build</span>
-            <span className="block animate-riseIn [animation-delay:200ms]">the software</span>
-            <span className="block animate-riseIn text-brand-blue [animation-delay:310ms]">people pay for.</span>
+            <span className="block animate-riseIn [animation-delay:90ms]">Your business,</span>
+            <span className="block animate-riseIn [animation-delay:200ms]">online in</span>
+            <span className="block animate-riseIn text-brand-blue [animation-delay:310ms]">7 days.</span>
           </h1>
 
           <p className="mt-7 max-w-[52ch] animate-riseIn text-[17px] leading-relaxed text-ink-300 [animation-delay:430ms] sm:text-lg">
-            We teach practical coding online — HTML and CSS through to React, C#, .NET and
-            SQL. And we build the real thing too: business websites, Shopify stores, online
-            shops and custom software. Same developer, both sides of the desk.
+            We build websites, Shopify stores and business software for shops, clinics, schools
+            and brands across Punjab. You get a fixed price up front, and we handle everything
+            until it&rsquo;s live.
           </p>
 
           <div className="mt-9 flex animate-riseIn flex-col gap-3 [animation-delay:540ms] sm:flex-row">
-            <Link to="/courses" className="btn-primary">
-              See the courses
-            </Link>
-            <Link to="/services" className="btn-secondary-dark">
-              Get a website built
+            <a {...waProps(HERO_MESSAGE, 'hero')} className="btn-whatsapp">
+              <MessageCircle size={18} />
+              Get a price on WhatsApp
+            </a>
+            <Link to="/#pricing" className="btn-secondary-dark">
+              See packages &amp; prices
             </Link>
           </div>
         </div>
 
         <div className="animate-riseIn [animation-delay:380ms]">
-          <TerminalWindow title="digitech — admissions.js">
+          <TerminalWindow title="digitech — order.js">
             <pre className="min-h-[19rem] whitespace-pre-wrap break-words sm:min-h-[20.5rem]">
               {lines.map((line, i) => (
                 <span key={i} className="block">
@@ -90,12 +99,15 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* The stack you will actually touch, moving past like a ticker */}
       <div className="border-t border-white/10 py-4">
         <div className="mask-fade-x flex overflow-hidden">
-          <ul className="flex shrink-0 animate-marquee items-center gap-8 pr-8" aria-label="Technologies taught at DigiTech">
-            {[...stack, ...stack].map((item, i) => (
-              <li key={`${item}-${i}`} className="flex shrink-0 items-center gap-8">
+          <ul className="flex shrink-0 animate-marquee items-center gap-8 pr-8" aria-label="What DigiTech builds">
+            {[...offer, ...offer].map((item, i) => (
+              <li
+                key={`${item}-${i}`}
+                className="flex shrink-0 items-center gap-8"
+                aria-hidden={i >= offer.length ? 'true' : undefined}
+              >
                 <span className="font-mono text-[13px] text-ink-300/70">{item}</span>
                 <span className="h-1 w-1 rounded-full bg-brand-blue/60" aria-hidden="true" />
               </li>

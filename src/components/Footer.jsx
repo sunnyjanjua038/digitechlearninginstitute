@@ -2,8 +2,10 @@ import { Link } from 'react-router-dom'
 import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react'
 import Logo from './Logo.jsx'
 import { courses } from '../data/courses.js'
-import { site } from '../data/site.js'
-import { waLink } from '../lib/whatsapp.js'
+import { site, socialLinks } from '../data/site.js'
+import { waProps } from '../lib/whatsapp.js'
+
+const BUSINESS_MESSAGE = 'Hello DigiTech, I want a website/software for my business. Please share details and price.'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -15,13 +17,11 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-4">
             <Logo variant="dark" />
             <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-ink-300/80">
-              Practical coding taught online, and websites and software built for businesses.
-              Run from Kamalia, Punjab.
+              Websites, Shopify stores and business software for shops, clinics, schools and
+              brands across Punjab. Coding courses too. Based in Kamalia.
             </p>
             <a
-              href={waLink('Hello DigiTech, I have a question.')}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...waProps(BUSINESS_MESSAGE, 'footer')}
               className="btn-whatsapp mt-6 !py-2.5 !text-sm"
             >
               <MessageCircle size={16} />
@@ -51,6 +51,7 @@ export default function Footer() {
             <h3 className="font-display text-[15px] font-semibold text-white">Company</h3>
             <ul className="mt-4 space-y-2.5 text-[15px]">
               <li><Link to="/about" className="transition-colors hover:text-brand-cyan">About</Link></li>
+              <li><Link to="/#pricing" className="transition-colors hover:text-brand-cyan">Prices</Link></li>
               <li><Link to="/services" className="transition-colors hover:text-brand-cyan">Services</Link></li>
               <li><Link to="/portfolio" className="transition-colors hover:text-brand-cyan">Work</Link></li>
               <li><Link to="/contact" className="transition-colors hover:text-brand-cyan">Contact</Link></li>
@@ -77,12 +78,29 @@ export default function Footer() {
                 <span>{site.location}</span>
               </li>
             </ul>
+            {/* Only profiles that really exist are listed; empty ones never render */}
+            {socialLinks.length > 0 && (
+              <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-[14px]" aria-label="DigiTech on social media">
+                {socialLinks.map((s) => (
+                  <li key={s.key}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 transition-colors hover:text-brand-cyan"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
 
         <div className="mt-14 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/10 pt-8 text-[13px] text-ink-300/60 sm:flex-row sm:items-center">
-          <p>© {year} {site.name}. All rights reserved.</p>
-          <p>Online learning and software services</p>
+          <p suppressHydrationWarning>© {year} {site.name}. All rights reserved.</p>
+          <p>Websites, software and coding courses</p>
         </div>
       </div>
     </footer>

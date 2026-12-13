@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, MessageCircle, Users, Table, BarChart3, FileBarChart, Search,
@@ -8,6 +7,10 @@ import {
 import SectionHeading from '../components/SectionHeading.jsx'
 import { site } from '../data/site.js'
 import ServiceBar from '../components/ServiceBar.jsx'
+import Seo from '../components/Seo.jsx'
+import { waProps, serviceEnquiry } from '../lib/whatsapp.js'
+
+const SERVICE = 'an admin dashboard'
 
 const CONTACT_PHONE_DISPLAY = site.phoneDisplay
 const CONTACT_PHONE_WA = site.whatsapp
@@ -53,13 +56,14 @@ const demoBars = [
 ]
 
 export default function AdminDashboards() {
-  useEffect(() => {
-    document.title = 'Admin Dashboard Development | DigiTech Learning Institute'
-  }, [])
-
   return (
     <>
       <ServiceBar title="Admin Dashboards" />
+      <Seo
+        title="Custom Admin Dashboard Development in Pakistan | DigiTech"
+        description="Dashboards for orders, stock, staff and daily sales, built around how your business works. Custom software from Rs 80,000."
+        path="/services/admin-dashboards"
+      />
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy-900 bg-grid-glow">
         <div className="container-px mx-auto max-w-4xl py-20 text-center sm:py-24">
@@ -73,17 +77,12 @@ export default function AdminDashboards() {
             actually needs to track.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link to="/contact" state={{ service: 'Admin Dashboard' }} className="btn-primary">
+            <a {...waProps(serviceEnquiry(SERVICE), 'service-admin-dashboards')} className="btn-whatsapp">
+              <MessageCircle size={18} /> Get a price on WhatsApp
+            </a>
+            <Link to="/contact" state={{ service: 'Admin Dashboard' }} className="btn-secondary-dark">
               Build My Dashboard <ArrowRight size={18} />
             </Link>
-            <a
-              href={`https://wa.me/${CONTACT_PHONE_WA}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary-dark"
-            >
-              <MessageCircle size={18} /> Chat on WhatsApp
-            </a>
           </div>
         </div>
       </section>
@@ -205,17 +204,12 @@ export default function AdminDashboards() {
             Tell us what you need to manage or track and we'll get back to you with next steps.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link to="/contact" state={{ service: 'Admin Dashboard' }} className="btn-primary">
+            <a {...waProps(serviceEnquiry(SERVICE), 'service-admin-dashboards')} className="btn-whatsapp">
+              <MessageCircle size={18} /> Get a price on WhatsApp
+            </a>
+            <Link to="/contact" state={{ service: 'Admin Dashboard' }} className="btn-secondary-dark">
               Build My Dashboard <ArrowRight size={18} />
             </Link>
-            <a
-              href={`https://wa.me/${CONTACT_PHONE_WA}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary-dark"
-            >
-              <MessageCircle size={18} /> Chat on WhatsApp
-            </a>
           </div>
 
           <div className="mx-auto mt-10 flex max-w-md flex-col items-center gap-2 border-t border-white/10 pt-8 text-sm text-ink-300 sm:flex-row sm:justify-center sm:gap-6">

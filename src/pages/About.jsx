@@ -1,17 +1,18 @@
-import { useEffect } from 'react'
 import { GraduationCap, Code2, Target } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
 import VisionTimeline from '../components/VisionTimeline.jsx'
 import CTASection from '../components/CTASection.jsx'
 import TerminalWindow from '../components/TerminalWindow.jsx'
+import Seo from '../components/Seo.jsx'
 
 export default function About() {
-  useEffect(() => {
-    document.title = 'About Us | DigiTech Learning Institute'
-  }, [])
-
   return (
     <>
+      <Seo
+        title="About DigiTech | Web Development & Coding Courses, Kamalia"
+        description="DigiTech builds websites and software for Pakistani businesses and teaches practical coding online. Based in Kamalia, Punjab."
+        path="/about"
+      />
       <section className="relative overflow-hidden bg-navy-900 bg-grid-glow">
         <div className="container-px mx-auto max-w-4xl py-20 text-center sm:py-24">
           <p className="eyebrow mb-4 text-brand-cyan">About Us</p>

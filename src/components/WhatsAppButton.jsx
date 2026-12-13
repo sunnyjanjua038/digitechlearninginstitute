@@ -1,5 +1,18 @@
 import { useEffect, useState } from 'react'
-import { waLink } from '../lib/whatsapp.js'
+import { useLocation } from 'react-router-dom'
+import { waProps, courseEnquiry, BUSINESS_MESSAGE } from '../lib/whatsapp.js'
+import { getCourse } from '../data/courses.js'
+
+const COURSES_MESSAGE =
+  "Hello DigiTech, I'd like to know about your courses — schedule, fee and how to join."
+
+/** Course pages get a course enquiry; everywhere else is a business enquiry. */
+function messageFor(pathname) {
+  const match = pathname.match(/^\/courses(?:\/([^/]+))?/)
+  if (!match) return BUSINESS_MESSAGE
+  const course = match[1] && getCourse(match[1])
+  return course ? courseEnquiry(course.title) : COURSES_MESSAGE
+}
 
 /**
  * Floating WhatsApp button. It stays quiet until the visitor has scrolled
@@ -7,6 +20,7 @@ import { waLink } from '../lib/whatsapp.js'
  */
 export default function WhatsAppButton() {
   const [shown, setShown] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const onScroll = () => setShown(window.scrollY > 260)
@@ -17,9 +31,7 @@ export default function WhatsAppButton() {
 
   return (
     <a
-      href={waLink('Hello DigiTech, I have a question.')}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...waProps(messageFor(pathname), 'floating')}
       aria-label="Message DigiTech Learning Institute on WhatsApp"
       className={`fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full bg-[#1F8F4E] py-3 pl-3 pr-3 text-white shadow-lift transition-all duration-300 hover:bg-[#177A41] sm:pr-5 ${
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'

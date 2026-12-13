@@ -1,14 +1,11 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import TerminalWindow from '../components/TerminalWindow.jsx'
+import Seo from '../components/Seo.jsx'
 
 export default function NotFound() {
-  useEffect(() => {
-    document.title = 'Page not found | DigiTech Learning Institute'
-  }, [])
-
   return (
     <section className="flex min-h-[70vh] items-center justify-center bg-navy-900 bg-grid-glow px-6 py-20">
+      <Seo title="Page not found | DigiTech" description="That page is not here. The link may be old, or the page may have moved." noindex />
       <div className="w-full max-w-md text-center">
         <TerminalWindow title="digitech — router.js" className="text-left">
           <pre className="whitespace-pre-wrap break-words">
@@ -24,7 +21,7 @@ export default function NotFound() {
         </p>
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <Link to="/" className="btn-primary">Back to home</Link>
-          <Link to="/courses" className="btn-secondary-dark">See the courses</Link>
+          <Link to="/services" className="btn-secondary-dark">See services &amp; prices</Link>
         </div>
       </div>
     </section>

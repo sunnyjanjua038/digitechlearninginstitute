@@ -87,7 +87,7 @@ export default function EnrollModal({ open, onClose, presetSkills = [] }) {
     // No server sender configured: open WhatsApp now, while we still have the
     // click. Doing this after an await gets blocked by the browser.
     if (!WHATSAPP_API_ENABLED) {
-      handOffToWhatsApp(text)
+      handOffToWhatsApp(text, 'enrol-form')
       setStatus('whatsapp')
       return
     }
@@ -162,6 +162,7 @@ export default function EnrollModal({ open, onClose, presetSkills = [] }) {
                 </p>
                 <a
                   href={waLink(sentText)}
+                  data-wa-source="enrol-form-fallback"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-whatsapp mt-7"
