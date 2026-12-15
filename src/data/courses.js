@@ -7,6 +7,226 @@
 // level meter on cards, so it carries real information rather than decoration.
 
 export const courses = [
+  // ---- New for 2026: AI, automation and freelancing ----------------------
+  // `isNew: true` shows a "New" badge on the card and puts the course under
+  // the "New: AI & freelancing" filter. Remove it once a course is no longer new.
+  {
+    slug: 'ai-powered-web-development',
+    isNew: true,
+    title: 'AI-Powered Web Development',
+    level: 'Beginner to Intermediate',
+    levelRank: 2,
+    duration: '10 weeks',
+    format: 'Online, live classes + recordings',
+    description:
+      'Build and ship real websites faster by working with AI coding assistants, without losing the skill to fix what they write.',
+    intro:
+      'Clients and agencies now expect developers to use AI tools every day. This course teaches you to plan, prompt, review and debug AI-written code, so you deliver in days what used to take weeks, and you still understand every line you hand over.',
+    learn: [
+      'Prompting AI to write HTML, CSS and React',
+      'Reviewing and fixing AI-written code',
+      'Building full pages from a design or screenshot',
+      'Shipping client sites in days, not weeks',
+    ],
+    modules: [
+      {
+        title: 'How AI coding tools work',
+        topics: ['What AI assistants are good and bad at', 'Setting up an AI-ready editor', 'Writing a clear brief for the AI', 'Keeping your code and keys safe'],
+      },
+      {
+        title: 'Pages from a brief',
+        topics: ['Turning a client brief into a page plan', 'Generating sections and components', 'Making it work on small phones', 'Checking the output in DevTools'],
+      },
+      {
+        title: 'Reading code you did not write',
+        topics: ['Spotting broken or risky code', 'Asking the AI to explain itself', 'Refactoring into clean components', 'When to throw it away and start again'],
+      },
+      {
+        title: 'React apps with AI',
+        topics: ['Scaffolding a Vite + React project', 'Forms, routing and API data', 'Debugging with error messages and AI', 'Performance and accessibility checks'],
+      },
+      {
+        title: 'Adding AI features to websites',
+        topics: ['Chat and FAQ assistants', 'Calling an AI API safely from a server', 'Costs, limits and fallbacks', 'Urdu and Roman Urdu replies'],
+      },
+      {
+        title: 'Delivering to a client',
+        topics: ['Deploying on Vercel', 'Connecting a domain', 'Writing a handover note', 'Pricing AI-assisted work fairly'],
+      },
+    ],
+    outcomes: [
+      'Build a complete, responsive website in a few days with AI help',
+      'Catch and fix the mistakes AI tools make before a client sees them',
+      'Add a working AI chat assistant to a business website',
+      'Show a portfolio of shipped projects, not just practice files',
+    ],
+    projects: ['A restaurant site built from a screenshot', 'A React dashboard with live data', 'A business website with an AI FAQ assistant'],
+    tools: ['VS Code', 'AI coding assistants', 'React', 'Vercel'],
+    requirements: ['Basic HTML & CSS, or the HTML & CSS course', 'A laptop or computer'],
+    nextUp: ['react', 'full-stack-web-development'],
+  },
+  {
+    slug: 'ai-automation-for-business',
+    isNew: true,
+    title: 'AI Automation for Business',
+    level: 'Beginner',
+    levelRank: 1,
+    duration: '6 weeks',
+    format: 'Online, live classes + recordings',
+    description:
+      'Automate WhatsApp replies, orders, leads and reports for real businesses, then sell it as a service.',
+    intro:
+      'Every shop, clinic and online brand in Pakistan is answering the same WhatsApp questions by hand. This course teaches you to build automations and AI assistants that do that work, and how to set them up for paying clients.',
+    learn: [
+      'No-code automation workflows',
+      'WhatsApp and Instagram auto-replies',
+      'AI assistants trained on business data',
+      'Selling automation as a monthly service',
+    ],
+    modules: [
+      {
+        title: 'Thinking in workflows',
+        topics: ['Triggers, steps and outputs', 'Finding the repetitive work in a business', 'Mapping a process on paper', 'Choosing the right tool'],
+      },
+      {
+        title: 'Your first automations',
+        topics: ['Forms to Google Sheets', 'Email and message alerts', 'Scheduled reports', 'Testing and fixing a broken flow'],
+      },
+      {
+        title: 'AI inside the workflow',
+        topics: ['Summarising and sorting messages', 'Writing replies in Urdu and English', 'Extracting order details from text', 'Keeping a human in the loop'],
+      },
+      {
+        title: 'WhatsApp for business',
+        topics: ['WhatsApp Business and catalogues', 'Auto-replies and quick replies', 'Order and booking bots', 'Rules to avoid getting blocked'],
+      },
+      {
+        title: 'A business assistant',
+        topics: ['Feeding it prices, FAQs and policies', 'Handing over to a real person', 'Measuring what it saves', 'Privacy and customer data'],
+      },
+      {
+        title: 'Selling it',
+        topics: ['Packaging an automation offer', 'Demos that close clients', 'Monthly retainers', 'Support and maintenance'],
+      },
+    ],
+    outcomes: [
+      'Build automations that save a business hours every week',
+      'Set up a WhatsApp assistant that answers customers in Urdu or English',
+      'Connect forms, sheets, email and messaging without writing code',
+      'Offer automation to local businesses as a paid service',
+    ],
+    projects: ['A lead-capture flow into Google Sheets', 'A WhatsApp order bot for a clothing brand', 'An AI FAQ assistant for a clinic'],
+    tools: ['n8n or Make', 'Google Sheets', 'WhatsApp Business', 'AI APIs'],
+    requirements: ['Comfortable using a computer and smartphone', 'No coding experience needed'],
+    nextUp: ['freelancing-with-ai', 'ai-powered-web-development'],
+  },
+  {
+    slug: 'freelancing-with-ai',
+    isNew: true,
+    title: 'Freelancing with AI: Upwork & Fiverr',
+    level: 'Beginner',
+    levelRank: 1,
+    duration: '4 weeks',
+    format: 'Online, live classes + recordings',
+    description:
+      'Turn a skill you already have into your first paid clients on Upwork, Fiverr and LinkedIn.',
+    intro:
+      'Knowing a skill is not the same as getting paid for it. This course walks you through building a profile, writing proposals, pricing your work and delivering to international clients, using AI to work faster without sounding like everyone else.',
+    learn: [
+      'Profiles that win clients',
+      'Proposals that get replies',
+      'Pricing and payments from Pakistan',
+      'Using AI to deliver faster',
+    ],
+    modules: [
+      {
+        title: 'Choosing what to sell',
+        topics: ['Picking a niche that pays', 'Researching demand on Upwork and Fiverr', 'Packaging a skill as a service', 'Setting realistic first goals'],
+      },
+      {
+        title: 'Profile and portfolio',
+        topics: ['A profile title and overview that converts', 'Portfolio pieces from practice projects', 'Fiverr gigs that rank', 'LinkedIn for inbound work'],
+      },
+      {
+        title: 'Proposals and outreach',
+        topics: ['Reading a job post properly', 'Writing short, specific proposals', 'Using AI without sounding generic', 'Following up without being annoying'],
+      },
+      {
+        title: 'Working with clients',
+        topics: ['Calls and written communication', 'Scope, milestones and revisions', 'Handling difficult clients', 'Getting 5-star reviews'],
+      },
+      {
+        title: 'Money and growth',
+        topics: ['Pricing and raising rates', 'Receiving payments in Pakistan', 'Repeat clients and retainers', 'Building a small team later'],
+      },
+    ],
+    outcomes: [
+      'Publish a complete Upwork or Fiverr profile with portfolio pieces',
+      'Write proposals that get replies from real clients',
+      'Price your work with confidence',
+      'Receive international payments in Pakistan',
+    ],
+    projects: ['Your live freelance profile', 'Three portfolio case studies', 'A proposal template library'],
+    tools: ['Upwork', 'Fiverr', 'LinkedIn', 'AI writing assistants'],
+    requirements: ['One skill you can offer (design, coding, writing, marketing or similar)', 'A laptop and internet connection'],
+    nextUp: ['ai-automation-for-business', 'ai-powered-web-development'],
+  },
+  {
+    slug: 'shopify-ecommerce',
+    isNew: true,
+    title: 'Shopify & E-commerce',
+    level: 'Beginner',
+    levelRank: 1,
+    duration: '6 weeks',
+    format: 'Online, live classes + recordings',
+    description:
+      'Build, launch and run an online store, taught by a team that builds Shopify stores for Pakistani brands.',
+    intro:
+      'Online selling keeps growing in Pakistan, and every new brand needs a store that works on cheap phones and handles cash on delivery. Learn to build stores for your own products or for clients, the same way we build them for ours.',
+    learn: [
+      'Shopify store setup from scratch',
+      'Themes, products and collections',
+      'Cash on delivery, payments and shipping',
+      'Selling through Instagram and TikTok',
+    ],
+    modules: [
+      {
+        title: 'Store foundations',
+        topics: ['Choosing a plan and domain', 'Store settings for Pakistan', 'Navigation and pages', 'Policies customers trust'],
+      },
+      {
+        title: 'Products that sell',
+        topics: ['Product photos and descriptions', 'Variants, sizes and stock', 'Collections and filters', 'Writing descriptions with AI'],
+      },
+      {
+        title: 'Design and speed',
+        topics: ['Customising a theme', 'Mobile-first layout', 'Speed on slow connections', 'Apps worth installing'],
+      },
+      {
+        title: 'Orders and delivery',
+        topics: ['Cash on delivery setup', 'Courier integrations', 'Shipping rates by city', 'Order confirmation on WhatsApp'],
+      },
+      {
+        title: 'Getting sales',
+        topics: ['Instagram and TikTok shops', 'Discount codes and sales events', 'Abandoned cart messages', 'Reading your analytics'],
+      },
+      {
+        title: 'Stores for clients',
+        topics: ['Taking a store brief', 'Handover and training videos', 'Pricing store builds', 'Monthly store support'],
+      },
+    ],
+    outcomes: [
+      'Launch a complete Shopify store that takes real orders',
+      'Set up cash on delivery, couriers and shipping for Pakistan',
+      'Drive first sales from social media',
+      'Build stores for clients as a paid service',
+    ],
+    projects: ['A clothing store with COD and courier setup', 'A one-product landing store', 'A store handover pack for a client'],
+    tools: ['Shopify', 'Canva', 'AI writing assistants', 'Meta & TikTok shops'],
+    requirements: ['No coding experience needed', 'A laptop and internet connection'],
+    nextUp: ['freelancing-with-ai', 'html-css'],
+  },
+  // ---- Core coding courses ------------------------------------------------
   {
     slug: 'html-css',
     title: 'HTML & CSS',

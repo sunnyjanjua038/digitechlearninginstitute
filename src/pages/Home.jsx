@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, MessageCircle } from 'lucide-react'
 import Hero from '../components/Hero.jsx'
+import TwoPaths from '../components/TwoPaths.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import CourseCard from '../components/CourseCard.jsx'
 import ServiceCard from '../components/ServiceCard.jsx'
@@ -16,7 +17,7 @@ import { courses } from '../data/courses.js'
 import { services } from '../data/services.js'
 import { projects } from '../data/portfolio.js'
 import { site, socialLinks } from '../data/site.js'
-import { BUSINESS_MESSAGE } from '../lib/whatsapp.js'
+import { BUSINESS_MESSAGE, FREE_CLASS_MESSAGE, waProps } from '../lib/whatsapp.js'
 
 const audience = [
   {
@@ -33,9 +34,9 @@ const audience = [
   },
   {
     title: 'People who want freelance income',
-    text: 'You know some basics and want to be good enough to charge for it. Take the frontend or full stack track.',
-    to: '/courses/frontend-web-development',
-    cta: 'See the frontend track',
+    text: 'You have a skill and want to get paid for it. Learn to win clients on Upwork and Fiverr, with AI doing the slow parts.',
+    to: '/courses/freelancing-with-ai',
+    cta: 'See the freelancing course',
   },
 ]
 
@@ -70,6 +71,8 @@ const faqs = [
   },
 ]
 
+const newCourses = courses.filter((c) => c.isNew).slice(0, 4)
+
 const featuredProjects = ['business-website', 'shopify-store', 'admin-dashboard']
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter(Boolean)
@@ -99,12 +102,54 @@ export default function Home() {
     <>
       <Seo
         title="Business Websites & Shopify Stores in Pakistan | DigiTech, Kamalia"
-        description="Websites, Shopify stores and business software for shops, clinics, schools and brands across Punjab. Fixed price up front, ready in 7 days. Coding courses too."
+        description="Websites, Shopify stores and business software for shops, clinics, schools and brands across Punjab. Fixed price up front, ready in 7 days. Plus online courses in AI web development, automation, freelancing and Shopify."
         path="/"
       />
       <JsonLd data={businessSchema} />
 
       <Hero />
+
+      <TwoPaths />
+
+      {/* Courses: new AI & freelancing courses first, with the free demo class */}
+      <section id="courses" className="scroll-mt-24 border-b border-line bg-mist section-y">
+        <div className="container-px mx-auto max-w-content">
+          <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading
+              eyebrow="New courses"
+              title="Learn the skills people are hiring for now"
+              description="AI-assisted web development, business automation, freelancing and Shopify, alongside our coding courses. Live online classes with recordings."
+            />
+            <Link to="/courses" className="btn-secondary shrink-0 self-start !text-sm sm:self-auto">
+              All {courses.length} courses
+            </Link>
+          </Reveal>
+
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {newCourses.map((c, i) => (
+              <Reveal key={c.slug} delay={(i % 4) * 80}>
+                <CourseCard course={c} />
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="mt-8 flex flex-col gap-5 rounded-2xl bg-navy-900 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div>
+              <h3 className="font-display text-[1.35rem] font-bold leading-snug !text-white">
+                Not sure yet? Join a free demo class.
+              </h3>
+              <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-ink-300">
+                Sit in on a live class, see how we teach, and ask which course fits you. We send the date and
+                class link on WhatsApp.
+              </p>
+            </div>
+            <a {...waProps(FREE_CLASS_MESSAGE, 'free-demo-class')} className="btn-whatsapp shrink-0">
+              <MessageCircle size={18} />
+              Book a free demo class
+            </a>
+          </Reveal>
+        </div>
+      </section>
 
       {/* Services */}
       <section className="container-px mx-auto max-w-content section-y">
@@ -202,30 +247,6 @@ export default function Home() {
               </Link>
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      {/* Courses, secondary */}
-      <section className="border-t border-line bg-mist section-y">
-        <div className="container-px mx-auto max-w-content">
-          <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading
-              eyebrow="Courses"
-              title="Want to learn instead? We teach it too."
-              description="Practical coding courses taught online, from your first HTML tag to a deployed application."
-            />
-            <Link to="/courses" className="btn-secondary shrink-0 self-start !text-sm sm:self-auto">
-              All courses
-            </Link>
-          </Reveal>
-
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {courses.slice(0, 3).map((c, i) => (
-              <Reveal key={c.slug} delay={i * 90}>
-                <CourseCard course={c} />
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 

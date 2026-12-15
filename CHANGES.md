@@ -389,3 +389,21 @@ page container had no maximum width and stretched edge-to-edge on desktop.
 It is now defined as `80rem` (1280px, the same as `max-w-7xl`), which is what
 the markup was asking for. If the spacing looked wrong on a wide screen
 before, this was very likely why.
+
+## 4. December 2026: trend courses and a clearer path for students
+
+- **4 new courses** at the top of `src/data/courses.js`, each with a full
+  detail page: AI-Powered Web Development, AI Automation for Business,
+  Freelancing with AI (Upwork & Fiverr), and Shopify & E-commerce. They carry
+  `isNew: true`, which shows a "New" badge and lists them under the new
+  "New: AI & freelancing" filter on `/courses`. No fees are shown anywhere.
+- **Homepage**: a two-way choice right under the hero ("I want to learn" /
+  "I want it built", `src/components/TwoPaths.jsx`), then the new courses with
+  a "Book a free demo class" WhatsApp button (`FREE_CLASS_MESSAGE` in
+  `src/lib/whatsapp.js`, tracked as source `free-demo-class`). The old small
+  courses block near the bottom was removed. The "freelance income" card now
+  points at the freelancing course.
+- **Fix**: in dark mode the selected filter button on `/courses` had white text
+  on a white background, and the edge fade hid the first button on desktop.
+  The fade now only applies on phones (`.mask-fade-x-mobile`).
+- Page titles and descriptions for `/` and `/courses` mention the new courses.

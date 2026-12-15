@@ -19,7 +19,14 @@ export default function CourseCard({ course }) {
       />
 
       <div className="flex items-start justify-between gap-3">
-        <LevelMeter rank={course.levelRank} label={course.level} />
+        <div className="flex flex-wrap items-center gap-2">
+          <LevelMeter rank={course.levelRank} label={course.level} />
+          {course.isNew && (
+            <span className="rounded-full bg-brand-blue px-2 py-0.5 text-[11.5px] font-semibold text-[#1A1206]">
+              New
+            </span>
+          )}
+        </div>
         <ArrowUpRight
           size={18}
           className="shrink-0 text-ink-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-blueDark"

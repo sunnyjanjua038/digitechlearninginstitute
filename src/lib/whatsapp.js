@@ -14,6 +14,10 @@ export function waLink(message = '', number = WA_NUMBER) {
 export const BUSINESS_MESSAGE =
   'Hello DigiTech, I want a website/software for my business. Please share details and price.'
 
+/** Message for the free demo class button. */
+export const FREE_CLASS_MESSAGE =
+  'Hello DigiTech, I want to join the free demo class. Please send me the date and the WhatsApp group link.'
+
 /**
  * Everything an <a> needs to open WhatsApp, plus the source label used for
  * click tracking. Spread it onto the link:

@@ -157,6 +157,15 @@
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
 
+  /* Only fade the edges while the row can scroll (phones). On wider screens
+     every button is visible and a fade would hide the first one. */
+  @media (max-width: 639px) {
+    .mask-fade-x-mobile {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    }
+  }
+
   .text-balance {
     text-wrap: balance;
   }
